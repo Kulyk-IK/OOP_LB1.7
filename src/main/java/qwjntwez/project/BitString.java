@@ -47,6 +47,13 @@ public class BitString implements BitOperations {
     }
 
     @Override
+    public BitOperations difference(BitOperations other) {
+        if (other instanceof BitString o)
+            return new BitString(this.high & (~o.getHigh()), this.low & (~o.getLow()));
+        return null;
+    }
+
+    @Override
     public BitOperations xor(BitOperations other) {
         if (other instanceof  BitString o)
             return new BitString(this.high ^ o.getHigh(), this.low ^ o.getLow());
@@ -91,8 +98,8 @@ public class BitString implements BitOperations {
     @Override
     public String toString() {
         return "BitString{" +
-                "high=" + high +
-                ", low=" + low +
+                "high=" + Integer.toBinaryString(high) +
+                ", low=" + Integer.toBinaryString(low) +
                 '}';
     }
 }

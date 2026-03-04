@@ -1,34 +1,86 @@
 package qwjntwez.project;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
-
-
     public static void main(String[] args){
-        int first1 =  0b100101011;
-        int second1 = 0b101101000;
-        int first2 =  0b101001100;
-        int second2 = 0b100000100;
+        Scanner scanner = new Scanner(System.in);
 
-        BitString bitString = new BitString(first1, second1);
-        BitString bitString2 = new BitString(first2, second2);
-        BitString and = (BitString) bitString.and(bitString2);
-        BitString or = (BitString) bitString.or(bitString2);
-        BitString xor = (BitString) bitString.xor(bitString2);
-        BitString not = (BitString) bitString.not();
+        // ============ BitString ============
+        System.out.println("=== BitString ===");
 
-        System.out.printf(
-                "First : %d,\nFirst2: %d,\nSecond: %d,\nSecond2: %d,\n" +
-                        "AND:  %d %d\n" +
-                        "OR:   %d %d\n" +
-                        "XOR:  %d %d\n" +
-                        "NOT:  %d %d\n",
-                first1, first2, second1, second2,
-                and.getHigh(), and.getLow(),
-                or.getHigh(),  or.getLow(),
-                xor.getHigh(), xor.getLow(),
-                Integer.toUnsignedLong(not.getHigh()), Integer.toUnsignedLong(not.getLow())
-        );
+        // Створення вручну
+        BitString bs1 = new BitString(0b101010, 0b110011);
+        BitString bs2 = new BitString(0b111000, 0b001111);
+
+        bs1.display(); // BitString{high=42, low=51}
+        bs2.display(); // BitString{high=56, low=15}
+
+        // AND
+        BitString and = (BitString) bs1.and(bs2);
+        System.out.print("AND: "); and.display();
+
+        // OR
+        BitString or = (BitString) bs1.or(bs2);
+        System.out.print("OR: "); or.display();
+
+        // XOR
+        BitString xor = (BitString) bs1.xor(bs2);
+        System.out.print("XOR: "); xor.display();
+
+        // NOT
+        BitString not = (BitString) bs1.not();
+        System.out.print("NOT: "); not.display();
+
+        // Зсув ліворуч
+        BitString shiftLeft = (BitString) bs1.shiftLeft(2);
+        System.out.print("ShiftLeft(2): "); shiftLeft.display();
+
+        // Зсув праворуч
+        BitString shiftRight = (BitString) bs1.shiftRight(2);
+        System.out.print("ShiftRight(2): "); shiftRight.display();
+
+        // Введення з клавіатури
+        System.out.println("\nВведіть BitString з клавіатури:");
+        BitString bsFromInput = new BitString(0, 0);
+        bsFromInput.read(scanner);
+        System.out.print("Введений: "); bsFromInput.display();
+
+        // ============ Set ============
+        System.out.println("\n=== Set ===");
+
+        // Множина A = {1, 5, 10, 32}
+        Set setA = new Set();
+        setA.setBit(1);
+        setA.setBit(5);
+        setA.setBit(10);
+        setA.setBit(32);
+        System.out.println("A: " + setA.getBitString());
+
+        // Множина B = {5, 10, 20, 33}
+        Set setB = new Set();
+        setB.setBit(5);
+        setB.setBit(10);
+        setB.setBit(20);
+        setB.setBit(33);
+        System.out.println("B: " + setB.getBitString());
+
+        // Об'єднання
+        Set union = setA.association(setB);
+        System.out.println("A ∪ B: " + union.getBitString());
+
+        // Перетин
+        Set intersection = setA.intersection(setB);
+        System.out.println("A ∩ B: " + intersection.getBitString());
+
+        // Різниця
+        Set difference = setA.difference(setB);
+        System.out.println("A \\ B: " + difference.getBitString());
+
+        // Видалення елементу
+        setA.removeBit(1);
+        System.out.println("A після видалення 1: " + setA.getBitString());
+
+        scanner.close();
     }
 }
